@@ -59,7 +59,7 @@ The abstract of the paper quotes no number. Other numbers of the text are read f
 - `training_sample_paired_test_3seed_v1.csv`: the effect of training on the signal (Sec. V C).
 - `strong_baselines_v3_test_per_set.csv` and `sample_truth_v1.md`: the number of displaced muons in each test set.
 - `acorn_long_60ep_lm_val.md`, with the cuts and efficiencies of the single trainings in `acorn_long_60ep_val.csv`:
-  the check of 30 against 60 training epochs (Appendix C; at the cut rule in Appendix B). The paper has no table
+  the check of 30 against 60 training epochs (Appendix B, also at the cut rule). The paper has no table
   of this check.
 - `claims_test_v1.json`: the leads at the cut rule, the ratio of lost displaced daughters (`result.primary.ineff_ratio`)
   and the lead with the threshold of the builder chosen on ttbar validation events
