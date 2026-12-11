@@ -1,0 +1,93 @@
+=== B. two-hit modules (t7, clean-hit fit): swapped / (correct + swapped)
+                     correct  swapped    other    pct   err  undecided_pct
+grp                                                                       
+HNL (both samples)  105934.0  17545.0  24593.0  14.21  0.10          16.61
+ttbar                73217.0  12318.0  15119.0  14.40  0.12          15.02
+      correct  swapped    other    pct   err  undecided_pct
+code                                                       
+1     73217.0  12318.0  15119.0  14.40  0.12          15.02
+2     52828.0   8769.0  12319.0  14.24  0.14          16.67
+4     53106.0   8776.0  12274.0  14.18  0.14          16.55
+                        correct  swapped    other    pct   err  undecided_pct
+grp                vol                                                       
+HNL (both samples) 7    23230.0   3775.0   1440.0  13.98  0.21           5.06
+                   8    32310.0   5238.0  12267.0  13.95  0.18          24.63
+                   9    21293.0   3462.0   5366.0  13.99  0.22          17.81
+                   12    9626.0   1684.0    570.0  14.89  0.33           4.80
+                   13    8638.0   1512.0    683.0  14.90  0.35           6.30
+                   14    9465.0   1658.0   1980.0  14.91  0.34          15.11
+                   16     552.0    101.0   1017.0  15.47  1.42          60.90
+                   17     285.0     34.0     97.0  10.66  1.73          23.32
+                   18     535.0     81.0   1173.0  13.15  1.36          65.57
+ttbar              7    12073.0   1902.0    727.0  13.61  0.29           4.94
+                   8    24822.0   4054.0   7525.0  14.04  0.20          20.67
+                   9    11305.0   1953.0   2825.0  14.73  0.31          17.57
+                   12    6125.0   1028.0    341.0  14.37  0.41           4.55
+                   13   11047.0   1942.0    699.0  14.95  0.31           5.11
+                   14    6038.0   1120.0   1123.0  15.65  0.43          13.56
+                   16     619.0    102.0    793.0  14.15  1.30          52.38
+                   17     538.0     97.0    115.0  15.28  1.43          15.33
+                   18     650.0    120.0    971.0  15.58  1.31          55.77
+                                       correct  swapped    other    pct   err  undecided_pct
+grp                region                                                                   
+HNL (both samples) long-strip barrel     285.0     34.0     97.0  10.66  1.73          23.32
+                   long-strip endcap    1087.0    182.0   2190.0  14.34  0.98          63.31
+                   pixel barrel        32310.0   5238.0  12267.0  13.95  0.18          24.63
+                   pixel endcap        44523.0   7237.0   6806.0  13.98  0.15          11.62
+                   short-strip barrel   8638.0   1512.0    683.0  14.90  0.35           6.30
+                   short-strip endcap  19091.0   3342.0   2550.0  14.90  0.24          10.21
+ttbar              long-strip barrel     538.0     97.0    115.0  15.28  1.43          15.33
+                   long-strip endcap    1269.0    222.0   1764.0  14.89  0.92          54.19
+                   pixel barrel        24822.0   4054.0   7525.0  14.04  0.20          20.67
+                   pixel endcap        23378.0   3855.0   3552.0  14.16  0.21          11.54
+                   short-strip barrel  11047.0   1942.0    699.0  14.95  0.31           5.11
+                   short-strip endcap  12163.0   2148.0   1464.0  15.01  0.30           9.28
+                                            correct  swapped   other    pct   err  undecided_pct
+grp                lidr                                                                         
+HNL (both samples) long-strip barrel          285.0     34.0    97.0  10.66  1.73          23.32
+                   long-strip endcap         1087.0    182.0  2190.0  14.34  0.98          63.31
+                   pixel barrel layer 8002  16507.0   2573.0  8163.0  13.49  0.25          29.96
+                   pixel barrel layer 8004   9204.0   1559.0  2658.0  14.48  0.34          19.80
+                   pixel barrel layer 8006   4494.0    728.0  1032.0  13.94  0.48          16.50
+                   pixel barrel layer 8008   2105.0    378.0   414.0  15.22  0.72          14.29
+                   pixel endcap             44523.0   7237.0  6806.0  13.98  0.15          11.62
+                   short-strip barrel        8638.0   1512.0   683.0  14.90  0.35           6.30
+                   short-strip endcap       19091.0   3342.0  2550.0  14.90  0.24          10.21
+ttbar              long-strip barrel          538.0     97.0   115.0  15.28  1.43          15.33
+                   long-strip endcap         1269.0    222.0  1764.0  14.89  0.92          54.19
+                   pixel barrel layer 8002   8843.0   1366.0  4094.0  13.38  0.34          28.62
+                   pixel barrel layer 8004   7981.0   1357.0  1852.0  14.53  0.36          16.55
+                   pixel barrel layer 8006   5138.0    833.0  1015.0  13.95  0.45          14.53
+                   pixel barrel layer 8008   2860.0    498.0   564.0  14.83  0.61          14.38
+                   pixel endcap             23378.0   3855.0  3552.0  14.16  0.21          11.54
+                   short-strip barrel       11047.0   1942.0   699.0  14.95  0.31           5.11
+                   short-strip endcap       12163.0   2148.0  1464.0  15.01  0.30           9.28
+
+=== D. referee (clean-hit fit) repair, IGNN (run baseline_v1) seed 0, CC
+prompt ttbar: n 52702 eff 86.68 -> 87.40 (diff +0.72; gained 385 lost 4) | head exch 24.58 | has fit 74.7
+ttbar targets all: n 61257 eff 81.38 -> 82.19 (diff +0.81; gained 503 lost 5) | head exch 22.94 | has fit 68.6
+displaced HNL daughters: n 1331 eff 91.81 -> 91.89 (diff +0.08; gained 2 lost 1) | head exch 5.33 | has fit 93.0
+W muons: n 1869 eff 98.77 -> 98.77 (diff +0.00; gained 0 lost 0) | head exch 10.43 | has fit 95.8
+all runs, HNL events, displaced daughters:
+  r1_canto_notrunc_s0_hnl.parquet: n 1331 cut 0.39 eff 96.39 -> 96.39 (diff +0.00) | head exch 5.33
+  r1_canto_notrunc_s1_hnl.parquet: n 1331 cut 0.35 eff 95.64 -> 95.79 (diff +0.15) | head exch 5.33
+  r1_canto_notrunc_s2_hnl.parquet: n 1331 cut 0.35 eff 96.02 -> 96.09 (diff +0.08) | head exch 5.33
+  r1_canto_trunc_s0_hnl.parquet: n 1331 cut 0.37 eff 96.77 -> 96.84 (diff +0.08) | head exch 5.33
+  r1_canto_trunc_s1_hnl.parquet: n 1331 cut 0.38 eff 96.77 -> 96.77 (diff +0.00) | head exch 5.33
+  r1_canto_trunc_s2_hnl.parquet: n 1331 cut 0.41 eff 96.32 -> 96.32 (diff +0.00) | head exch 5.33
+  r1_ignn_notrunc_s1_hnl.parquet: n 1331 cut 0.34 eff 91.51 -> 91.89 (diff +0.38) | head exch 5.33
+  r1_ignn_notrunc_s2_hnl.parquet: n 1331 cut 0.34 eff 90.16 -> 90.46 (diff +0.30) | head exch 5.33
+  r1_ignn_trunc_s0_hnl.parquet: n 1331 cut 0.35 eff 92.71 -> 92.86 (diff +0.15) | head exch 5.33
+  r1_ignn_trunc_s1_hnl.parquet: n 1331 cut 0.31 eff 89.71 -> 89.93 (diff +0.23) | head exch 5.33
+  r1_ignn_trunc_s2_hnl.parquet: n 1331 cut 0.36 eff 92.94 -> 93.01 (diff +0.08) | head exch 5.33
+
+=== E. truth (RANSAC over all labelled hits) repair, IGNN (run baseline_v1), CC, per seed
+seed 0 prompt ttbar: n 52702 eff 86.68 -> 89.74 (diff +3.06; gained 1626 lost 11) | head swapped 36.71 | has helix 99.3
+seed 0 displaced HNL daughters: n 1331 eff 91.81 -> 92.11 (diff +0.30; gained 4 lost 0) | head swapped 4.66 | has helix 97.0
+seed 0 W muons: n 1869 eff 98.77 -> 98.88 (diff +0.11; gained 2 lost 0) | head swapped 10.91 | has helix 99.9
+seed 1 prompt ttbar: n 52702 eff 86.05 -> 89.14 (diff +3.09; gained 1637 lost 9) | head swapped 36.71 | has helix 99.3
+seed 1 displaced HNL daughters: n 1331 eff 91.51 -> 92.04 (diff +0.53; gained 7 lost 0) | head swapped 4.66 | has helix 97.0
+seed 1 W muons: n 1869 eff 99.14 -> 99.36 (diff +0.21; gained 4 lost 0) | head swapped 10.91 | has helix 99.9
+seed 2 prompt ttbar: n 52702 eff 86.31 -> 89.40 (diff +3.09; gained 1642 lost 15) | head swapped 36.71 | has helix 99.3
+seed 2 displaced HNL daughters: n 1331 eff 90.16 -> 90.83 (diff +0.68; gained 9 lost 0) | head swapped 4.66 | has helix 97.0
+seed 2 W muons: n 1869 eff 99.04 -> 99.14 (diff +0.11; gained 2 lost 0) | head swapped 10.91 | has helix 99.9

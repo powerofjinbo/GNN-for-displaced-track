@@ -1,0 +1,110 @@
+{
+ "what": "Fig. 5 read-out: the gray \"baseline\" series acorn (ttbar) + CC re-binned at the most efficient cut within FR*\n(cuts 0.34 / 0.34 / 0.34; only seed 0 changes, 0.37 -> 0.34, tables runs/published_defs_v1/armi_s0/eval_test_bestcut).\nLoaders, bins, estimator and replicate tables: canto_X/figures/rebin_fig5_ge100.py and rebin_fig5_ge100_cc.py\n(imported, not modified). Step 1 reproduces the CC rows of results_fig5_rebin/fig5_rebin_v4_ccwalk.csv at the cut\nrule; step 2 switches the cuts; the other five series are copied from that file unchanged (text, byte for byte).",
+ "source_v4": "<hpc3_v1>/results_fig5_rebin/fig5_rebin_v4_ccwalk.csv",
+ "source_v4_sha256": "d7cbf5f2e62ac9af506595364b5dfdba8ed3f034db6bd7114e1699c19d69afc2",
+ "entries_new": [
+  {
+   "run": "<hpc3_v1>/runs/baseline_v1/armi_s0",
+   "sub": "<hpc3_v1>/runs/published_defs_v1/armi_s0/eval_test_bestcut",
+   "cut": 0.34,
+   "wp": "CC 0.34 (post-freeze CC on the stored test scores)"
+  },
+  {
+   "run": "<hpc3_v1>/runs/baseline_v1/armi_s1",
+   "sub": "eval_test",
+   "cut": 0.34,
+   "wp": "CC 0.34"
+  },
+  {
+   "run": "<hpc3_v1>/runs/baseline_v1/armi_s2",
+   "sub": "eval_test",
+   "cut": 0.34,
+   "wp": "CC 0.34"
+  }
+ ],
+ "inputs_sha256": {
+  "<hpc3_v1>/runs/published_defs_v1/armi_s0/eval_test_bestcut/per_particle.parquet": "a91eaeaf2ff66099da7f2381e12c5edcc2c9a9f04a45ab10b5b4c5873a0c61a6",
+  "<hpc3_v1>/runs/published_defs_v1/armi_s0/eval_test_bestcut/per_event.parquet": "4d2a6ab86c9b92aa0ae44228f32e5f5b34a02a671d4099da2db27173f30fcdf6",
+  "<hpc3_v1>/runs/baseline_v1/armi_s1/eval_test/per_particle.parquet": "b672ae2d9245dd15966c476ca777ba746c2aba3149d04c2df7087b46becc36d0",
+  "<hpc3_v1>/runs/baseline_v1/armi_s1/eval_test/per_event.parquet": "de2c3b8bf5e055231fa9d54e9b4d19b5e8a91b6c0e2be762f26ce3908631a10e",
+  "<hpc3_v1>/runs/baseline_v1/armi_s2/eval_test/per_particle.parquet": "ca920ea419f856b1e5b7f9a488478470a8c6adec4c1f230a465f907cb1b88496",
+  "<hpc3_v1>/runs/baseline_v1/armi_s2/eval_test/per_event.parquet": "605b8e188ff807aa92cd1a02386b2dcd93cbee4f749d3df5e7c33eddefdbc979"
+ },
+ "bins": [
+  {
+   "bin": "rv_4:rv_0_10",
+   "old": 0.9827490261547022,
+   "old_sigma": 0.004910261518046363,
+   "new": 0.9821925431274345,
+   "new_sigma": 0.005026226861424056,
+   "k_old": "589;589;588",
+   "k_new": "588;589;588"
+  },
+  {
+   "bin": "rv_4:rv_10_30",
+   "old": 0.9415873015873015,
+   "old_sigma": 0.008917525237351263,
+   "new": 0.9422222222222222,
+   "new_sigma": 0.009067560179846156,
+   "k_old": "994;975;997",
+   "k_new": "996;975;997"
+  },
+  {
+   "bin": "rv_4:rv_30_100",
+   "old": 0.9192273924495171,
+   "old_sigma": 0.006467655152903542,
+   "new": 0.9182031021363769,
+   "new_sigma": 0.006911229302297493,
+   "k_old": "2084;2088;2110",
+   "k_new": "2077;2088;2110"
+  },
+  {
+   "bin": "rv_4:rv_100_inf",
+   "old": 0.9016607354685647,
+   "old_sigma": 0.0053669390811678964,
+   "new": 0.9015421115065244,
+   "new_sigma": 0.005414003513591734,
+   "k_old": "2542;2536;2523",
+   "k_new": "2541;2536;2523"
+  },
+  {
+   "bin": "d0_4:d0_0_10",
+   "old": 0.9522732981662898,
+   "old_sigma": 0.0042949805824345,
+   "new": 0.9513941220798795,
+   "new_sigma": 0.004441548450980476,
+   "k_old": "2526;2517;2539",
+   "k_new": "2519;2517;2539"
+  },
+  {
+   "bin": "d0_4:d0_10_30",
+   "old": 0.9221725451233649,
+   "old_sigma": 0.006181354917560169,
+   "new": 0.9205166418281173,
+   "new_sigma": 0.006107049695716141,
+   "k_old": "1863;1844;1862",
+   "k_new": "1853;1844;1862"
+  },
+  {
+   "bin": "d0_4:d0_30_100",
+   "old": 0.8868425418948066,
+   "old_sigma": 0.006488652954142457,
+   "new": 0.8880039820806371,
+   "new_sigma": 0.006597154359845326,
+   "k_old": "1782;1784;1779",
+   "k_new": "1789;1784;1779"
+  },
+  {
+   "bin": "d0_4:d0_100_inf",
+   "old": 0.828494623655914,
+   "old_sigma": 0.013889399430437854,
+   "new": 0.8306451612903226,
+   "new_sigma": 0.013873307374599388,
+   "k_old": "512;513;516",
+   "k_new": "516;513;516"
+  }
+ ],
+ "slurm_job": "60399790",
+ "script_sha256": "a8d9676854a05d80497375ea1a397d401618dc46cbfc91cad964fea2e802683d",
+ "output": "<work>/test/results_fig5_rebin/fig5_rebin_v4_ccwalk.csv"
+}

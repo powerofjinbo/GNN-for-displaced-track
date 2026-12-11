@@ -1,0 +1,26 @@
+{
+ "what": "CC (most efficient cut within FR*) version of the inputs x truncation differences, HNL validation events.\nSame estimators as hnl.eval.ablation_inputs_truncation (rank with rule \"best\", bootstrap tables, BT.difference with\nthe paper's rule: same events resampled, seed terms of both added). HPC3 runs only. Writes new files only.",
+ "fr_star": 0.030899843571822436,
+ "runs": {
+  "1": {
+   "0": "<hpc3_v1>/runs/baseline_v1/armi_s0",
+   "1": "<hpc3_v1>/runs/baseline_v1/armi_s1",
+   "2": "<hpc3_v1>/runs/baseline_v1/armi_s2"
+  },
+  "2": {
+   "0": "<hpc3_v1>/runs/stage1_ablation/ignn_trunc/armi_s0",
+   "1": "<hpc3_v1>/runs/stage1_ablation/ignn_trunc/armi_s1",
+   "2": "<hpc3_v1>/runs/stage1_ablation/ignn_trunc/armi_s2"
+  },
+  "3": {
+   "0": "<hpc3_v1>/runs/stage1_ablation/l1/armi_s0",
+   "1": "<hpc3_v1>/runs/stage1_ablation/l1/armi_s1",
+   "2": "<hpc3_v1>/runs/stage1_ablation/l1/armi_s2"
+  },
+  "4": {
+   "0": "<hpc3_v1>/runs/stage1_final/l1t/armi_s0",
+   "1": "<hpc3_v1>/runs/stage1_final/l1t/armi_s1",
+   "2": "<hpc3_v1>/runs/stage1_final/l1t/armi_s2"
+  }
+ }
+}

@@ -1,4 +1,9 @@
-# Canto: a graph neural network tracker for displaced tracks
+<p align="center">
+  <img src="branding/canto_banner.gif" width="768"
+       alt="Tercet, a small orange gecko, hangs the letters C, A, N, T, O on a wire in the dark">
+</p>
+
+# Canto: code and result tables for "Generalizing graph neural network tracking to displaced particles"
 
 Graph neural network (GNN) trackers learn what a track looks like from simulated Standard Model events, in which
 almost every track starts at the collision point, and they can miss the displaced tracks of long-lived particles.
@@ -7,31 +12,39 @@ Canto is a GNN tracker that recognizes a track by its shape: it is trained on St
 (ttbar) events only and tested on a public benchmark of heavy neutral lepton (HNL) decays.
 
 This repository holds code, configurations, the event lists of the splits and result tables of the analysis
-reported in the paper "Canto: a graph neural network tracker for displaced tracks". The analysis was run on the
-HPC3 cluster of the Research Cyberinfrastructure Center at the University of California, Irvine (UCI).
+reported in the paper "Generalizing graph neural network tracking to displaced particles" (J. Zhang and
+A. Frankenthal). The analysis was run on the HPC3 cluster of the Research Cyberinfrastructure Center at the
+University of California, Irvine (UCI). The repository is at
+https://github.com/powerofjinbo/GNN-for-displaced-track and was previously named CANTO.
 
 ## Results
 
 All numbers are for the HNL test sets (6999 events). The measure is the efficiency for the 5013 displaced
-daughters, the muons from an HNL decay with |d0| >= 10 mm or decay radius r_v >= 100 mm. Every number is the mean
+muons, the muons from an HNL decay with |d0| >= 10 mm or decay radius r_v >= 100 mm. Every number is the mean
 of three trainings with different seeds; the uncertainty combines an event bootstrap with the spread of the seeds.
 Differences are in percentage points.
 
 | Result of Canto | Value | Baseline |
 |---|---|---|
-| Efficiency of Canto (ttbar) | 98.82 ± 0.14 % | standard tracker, acorn (ttbar) with CC: 89.75 ± 0.39 % |
-| Lead over the tracker trained on the signal | 7.16 ± 1.52 points | acorn (HNL) with CC at the cut rule: 91.66 ± 1.52 % |
+| Efficiency of Canto (ttbar) | 98.82 ± 0.14 % | standard tracker, acorn (ttbar) with CC: 89.74 ± 0.40 % |
+| Lead over the tracker trained on the signal | 4.96 ± 0.33 points | acorn (HNL) with CC: 93.86 ± 0.34 % |
 | Lead over the same tracker with the builder of Canto | 1.30 ± 0.23 points | acorn (HNL) with LM: 97.53 ± 0.24 % |
 | Gain of Canto from training on the signal | 0.36 ± 0.14 points | Canto (HNL), 99.18 ± 0.12 %, against Canto (ttbar) |
 
-The fake rate of Canto (ttbar) is 1.00 ± 0.02 %, against 3.02 ± 0.05 % for the standard tracker.
+The fake rate of Canto (ttbar) is 1.00 ± 0.02 %, against 2.97 ± 0.05 % for the standard tracker.
 
-Here acorn is the Exa.TrkX pipeline in its acorn implementation, trained on the ttbar sample or on the two labeled
-HNL samples. CC is the connected-components track builder, and LM is the builder of Canto (a mutex watershed with
+Here acorn is the Exa.TrkX pipeline in its acorn implementation, trained on the ttbar sample or on the two primary
+HNL samples (those that record the parent of each particle). CC is the connected-components track builder, and LM is the builder of Canto (a mutex watershed with
 same-layer repulsion, followed by learned merging of track fragments). The standard tracker is acorn (ttbar) with
-CC. The cut rule and the limit on the fake rate are defined in the paper and in `docs/preregistration.md`.
+CC.
 
-The benchmark has no pileup, a fast detector simulation and a uniform magnetic field. It holds 620 HNL daughters
+Every tracker is taken at a working point chosen on the HNL validation events with a fake rate of at most
+FR* = 3.09 %. For CC this is the most efficient cut on the edge score within the limit, as in Table IV of the paper.
+With the cut rule fixed in advance in `docs/preregistration.md` (the cut whose fake rate is the largest within the
+limit; Appendix B and Table V of the paper), acorn (ttbar) with CC reaches 89.75 ± 0.39 % at a fake rate of
+3.02 ± 0.05 %, and acorn (HNL) with CC reaches 91.66 ± 1.52 %, so that Canto leads it by 7.16 ± 1.52 points.
+
+The benchmark has no pileup, a fast detector simulation and a uniform magnetic field. It holds 620 HNL muons
 with |d0| >= 100 mm in the test sets, and for these the lead of Canto over acorn (HNL) with LM is not established.
 
 ## Layout
@@ -49,7 +62,7 @@ with |d0| >= 100 mm in the test sets, and for these the lead of Canto over acorn
 | `analysis/paper1/` | Validation read-outs behind Fig. 3(a) |
 | `tests/` | Unit tests |
 | `docs/` | The metric definitions (`definitions.md`), the rules fixed in advance (`preregistration.md`) and the list of dropped events |
-| `results/` | Result tables of the analysis; `results/README.md` names the files behind Tables II to IV and Figs. 2, 3 and 5 and behind other numbers of the text |
+| `results/` | Result tables of the analysis; `results/README.md` names the files behind Tables I to V and Figs. 2, 3 and 5 and behind other numbers of the text, and lists the numbers that have no file |
 | `figures/paper1/` | The five figures of the paper as PNG files |
 
 Inside `src/hnl/`:
@@ -61,7 +74,7 @@ Inside `src/hnl/`:
 - `trackbuild/mutex_ws.py` and `trackbuild/learned_merge.py` are the two stages of LM; `trackbuild/acorn_walk.py`
   is the CC+walk builder of acorn on our graphs.
 - `train/` runs the acorn stages; `eval/` holds the matching, the bootstrap (`eval/bootstrap.py`), the working
-  points, the truncation probe and the read-outs, with the comparisons fixed in advance in `eval/claims.py`.
+  points, the truncation experiment and the read-outs, with the comparisons fixed in advance in `eval/claims.py`.
 - `plots/` holds helpers for validation and comparison plots. The scripts that draw the five figures of the paper
   are not in this snapshot.
 - Not every module is used by the paper, and some modules need files that are not in this snapshot.
@@ -76,7 +89,8 @@ This snapshot was prepared for release with the paper. It holds code of the anal
 the result tables behind the paper. In preparing it, cluster paths were partly replaced by placeholders, comments were edited,
 and modules, checks and job scripts that the paper does not use were left out. The code was not run end to end in
 this form, and the tables under `results/` were produced before these edits. Only the unit tests under `tests/` were
-run on the code in this form (see Installation).
+run on the code in this form (see Installation). Tables behind the final version of the paper were added to
+`results/` afterwards; `results/README.md` names them.
 
 Some code that produced tables of the paper is also absent. The chain definitions in `scripts/hpc3/` call the modules
 `hnl.eval.acorn_long_lm` (behind `results/acorn_long_60ep_lm_val.*`) and `hnl.eval.probe_dense_report` (behind
@@ -147,8 +161,11 @@ the definitions at a development commit (`89eb354`), and both files name documen
 repository, and `docs/definitions.md` has not been compared with that commit for this release.
 
 `results/claims_test_v1.json` is the outcome file of the three comparisons on the test sets (`primary`, `S1` and
-`S1b`), written by `python -m hnl.eval.claims`. It records each difference with its bootstrap and seed terms, and
-whether each requirement is met.
+`S1b`), written by `python -m hnl.eval.claims`, with the acorn models at the cut rule (Appendix B and Table V of the
+paper). It records each difference with its bootstrap and seed terms, and whether each requirement is met.
+`results/claims_test_bestcut_v1.json` holds the same three comparisons with both acorn models at their most
+efficient cuts within FR*, the working points of Table IV. It was produced later from stored outputs and is not the
+outcome file of the preregistration. The requirements of the three comparisons are met in both files.
 
 The reported analysis and the preregistration differ in these points:
 
@@ -158,8 +175,20 @@ The reported analysis and the preregistration differ in these points:
 - The comparisons fixed in advance name CC only. The rows of the tables with CC+walk or LM as the builder of the
   acorn models are not among them, and `results/strong_baselines_v3.csv` marks the working points that were
   evaluated after the freeze on the stored test scores ("post-freeze").
+- Section 4 of the preregistration fixes the cut of CC for each training as the cut whose fake rate is the largest
+  within FR* (the cut rule). The CC rows of the main tables of the paper (Tables II to IV) and the CC curve of
+  Fig. 5 take the most efficient cut within FR* instead (rows `acorn (ttbar) CC*` and `acorn (HNL) CC*` of
+  `results/bootstrap_v1.csv`). For three of the six trainings this cut was applied to the stored test scores after
+  the first use of the test sets (marked "post-freeze" in that file). The results at the cut rule are in
+  Appendix B and Table V of the paper, in the rows `acorn (ttbar) CC` and `acorn (HNL) CC` of
+  `results/bootstrap_v1.csv` and in `results/claims_test_v1.json`.
+- Section 4 also defines for each acorn model the cut s* at which it finds the most targets, and Section 6c keeps
+  arm (i) at that cut. In `results/claims_test_v1.json` the reference of the primary comparison and arm (i) of the
+  third comparison are at the cut rule (the cuts of each training are in its `result.models` block, s* in
+  `results/working_points_v1.json`), as Appendix B of the paper states.
 - Fig. 5 of the paper is drawn in four bins per panel, with a last bin from 100 mm on
-  (`results/fig5_rebin_v2.csv`, binnings `rv_4` and `d0_4`). These bins are coarser than those of Section 2 of the
+  (`results/fig5_rebin_v4_ccwalk.csv`, binnings `rv_4` and `d0_4`, six trackers; `results/fig5_rebin_v2.csv` holds
+  the four trackers with LM only). These bins are coarser than those of Section 2 of the
   preregistration. `results/test_binned_v1.csv` holds the bins of Section 2, and `results/fig5_rebin_v1.csv` holds
   an intermediate choice with a last bin from 200 mm on, which the paper does not use.
 - Section 7 of the preregistration states that every final model is evaluated on each test set once. This snapshot
@@ -170,9 +199,11 @@ The reported analysis and the preregistration differ in these points:
 Model checkpoints, simulated events, the log of the job chain and other provenance files are not included, and the
 job chain used on the cluster is included only in part. The tables in `results/` therefore cannot be regenerated
 from this repository alone. Files in `results/`, files in `docs/` and comments in the code may name files that are
-absent.
+absent. Some numbers of the paper have no table here; `results/README.md` lists them.
 
 ## Licence
 
 The code is under the MIT License (see `LICENSE`). Third-party material, among it the acorn patches under the
 Apache License 2.0, is listed in `NOTICE`.
+
+The mascot in the banner is Tercet, a small gecko; it is drawn in code in `branding/`.
